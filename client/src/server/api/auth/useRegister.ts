@@ -3,6 +3,7 @@ import { useNavigate } from "@tanstack/react-router";
 import { authApi } from "@/server/api/auth/hook";
 import { toast } from "sonner";
 import type { AxiosError } from "axios";
+import { useRef } from "react";
 
 export interface RegisterFormData {
   fullName: string;
@@ -14,6 +15,7 @@ export interface RegisterFormData {
 
 export const useRegister = () => {
   const navigate = useNavigate();
+  const isSubmittingRef = useRef(false);
 
   const registerMutation = useMutation({
     mutationFn: authApi.register,
@@ -31,6 +33,9 @@ export const useRegister = () => {
   });
 
   const onSubmit = (data: RegisterFormData) => {
+    if (isSubmittingRef.current) return;
+    isSubmittingRef.current = true;
+
     const formData = new FormData();
 
     formData.append("fullName", data.fullName);
@@ -42,7 +47,11 @@ export const useRegister = () => {
       formData.append("avatar", data.avatar);
     }
 
-    registerMutation.mutate(formData);
+    registerMutation.mutate(formData, {
+      onSettled: () => {
+        isSubmittingRef.current = false;
+      },
+    });
   };
 
   return {

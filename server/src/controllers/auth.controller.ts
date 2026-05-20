@@ -20,6 +20,27 @@ import {
 import crypto from "crypto";
 import jwt from "jsonwebtoken";
 
+const DUPLICATE_KEY_ERROR_CODE = 11000;
+
+const isDuplicateKeyError = (error: unknown): boolean => {
+   return (
+      typeof error === "object" &&
+      error !== null &&
+      "code" in error &&
+      (error as { code?: number }).code === DUPLICATE_KEY_ERROR_CODE
+   );
+};
+
+const cleanupAvatar = async (publicId?: string) => {
+   if (!publicId) return;
+
+   try {
+      await deleteFromCloudinary(publicId);
+   } catch (error) {
+      console.error(`Failed to clean up Cloudinary avatar: ${publicId}`, error);
+   }
+};
+
 export const adminTest = asyncHandler(async (req, res) => {
    const user = await User.find();
    return res.status(200).json(new ApiResponse(200, "This is admin", user));
@@ -40,14 +61,58 @@ export const signup = asyncHandler(async (req, res) => {
       throw new ApiError(400, "All fields must be non-empty");
    }
 
+   const normalizedUsername = username.trim().toLowerCase();
+   const normalizedEmail = email.trim().toLowerCase();
+   const normalizedFullName = fullName.trim();
+
    const existedUser = await User.findOne({
       $or: [
-         { username: username.toLowerCase() },
-         { email: email.toLowerCase() },
+         { username: normalizedUsername },
+         { email: normalizedEmail },
       ],
    });
 
    if (existedUser) {
+      const isSameUnverifiedAccount =
+         !existedUser.isVerified &&
+         existedUser.username.trim().toLowerCase() === normalizedUsername &&
+         existedUser.email.trim().toLowerCase() === normalizedEmail;
+
+      if (isSameUnverifiedAccount) {
+         let verificationToken = existedUser.verificationToken;
+         const hasActiveVerificationToken =
+            verificationToken &&
+            existedUser.verificationTokenExpiry &&
+            existedUser.verificationTokenExpiry.getTime() > Date.now();
+
+         if (!hasActiveVerificationToken) {
+            verificationToken = generateVerificationToken();
+            if (!verificationToken) {
+               throw new ApiError(500, "Verification token generation failed");
+            }
+
+            existedUser.verificationToken = verificationToken;
+            existedUser.verificationTokenExpiry = new Date(
+               Date.now() + 60 * 60 * 1000
+            );
+            await existedUser.save({ validateBeforeSave: false });
+         }
+
+         if (!verificationToken) {
+            throw new ApiError(500, "Verification token generation failed");
+         }
+
+         await sendVerificationEmail(existedUser.email, verificationToken);
+
+         return res.status(200).json(
+            new ApiResponse(
+               200,
+               "Registration already started. A new verification code has been sent to your email.",
+               {}
+            )
+         );
+      }
+
       throw new ApiError(409, "User with email or username already exists");
    }
 
@@ -65,21 +130,50 @@ export const signup = asyncHandler(async (req, res) => {
       throw new ApiError(500, "Verification token generation failed");
    }
 
-   const user = await User.create({
-      username: username.toLowerCase(),
-      fullName,
-      email: email.toLowerCase(),
-      password,
-      avatar: avatarImage.url,
-      avatarPublicId: avatarImage.public_id,
-      verificationToken,
-      verificationTokenExpiry: Date.now() + 60 * 60 * 1000,
-   });
+   let user;
+   try {
+      user = await User.create({
+         username: normalizedUsername,
+         fullName: normalizedFullName,
+         email: normalizedEmail,
+         password,
+         avatar: avatarImage.url,
+         avatarPublicId: avatarImage.public_id,
+         verificationToken,
+         verificationTokenExpiry: new Date(Date.now() + 60 * 60 * 1000),
+      });
+   } catch (error) {
+      await cleanupAvatar(avatarImage.public_id);
+
+      if (isDuplicateKeyError(error)) {
+         throw new ApiError(
+            409,
+            "User with email or username already exists"
+         );
+      }
+
+      throw error;
+   }
+
+   try {
+      await sendVerificationEmail(user.email, verificationToken);
+   } catch (error) {
+      try {
+         await User.findByIdAndDelete(user._id);
+      } catch (deleteError) {
+         console.error(
+            `Failed to roll back user after verification email error: ${user._id}`,
+            deleteError
+         );
+      }
+
+      await cleanupAvatar(avatarImage.public_id);
+      throw error;
+   }
 
    const createdUser = await User.findById(user._id).select(
       "-password -refreshToken"
    );
-   await sendVerificationEmail(user.email, verificationToken);
 
    return res
       .status(201)
