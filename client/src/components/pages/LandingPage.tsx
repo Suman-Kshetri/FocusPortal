@@ -1,48 +1,35 @@
 // LandingPage.tsx
-import { useState } from "react";
-import {
-  Folder,
-  ThumbsUp,
-  ArrowRight,
-  Zap,
-  Smartphone,
-  Check,
-} from "lucide-react";
-import { Link } from "@tanstack/react-router";
+import { useState } from 'react';
+import { Folder, ThumbsUp, ArrowRight, Zap, Smartphone, Check } from 'lucide-react';
+import { Link } from '@tanstack/react-router';
 
 /** 👉 Replace with the real URL of your mobile app download page. */
-const APP_DOWNLOAD_URL = "https://your-app-website.com/download";
+const APP_DOWNLOAD_URL = 'https://app.focusportal.sumankshetri.com.np';
 
 const subjects = [
-  { name: "Algorithms", files: 12, fresh: true },
-  { name: "Databases", files: 8, fresh: false },
-  { name: "Computer Networks", files: 5, fresh: false },
+  { name: 'Algorithms', files: 12, fresh: true },
+  { name: 'Databases', files: 8, fresh: false },
+  { name: 'Computer Networks', files: 5, fresh: false },
 ];
 
 // 28 days of study activity: 0 = none, 1-3 = intensity. Last 7 are the streak.
 const activity = [
-  0, 1, 0, 2, 1, 0, 0, 1, 2, 0, 1, 0, 3, 1, 0, 0, 2, 1, 0, 1, 3,
-  2, 2, 3, 2, 3, 3, 3,
+  0, 1, 0, 2, 1, 0, 0, 1, 2, 0, 1, 0, 3, 1, 0, 0, 2, 1, 0, 1, 3, 2, 2, 3, 2, 3, 3, 3,
 ];
-const heat = [
-  "bg-[#232129]",
-  "bg-[#9E9EFF]/25",
-  "bg-[#9E9EFF]/55",
-  "bg-[#9E9EFF]",
-];
+const heat = ['bg-[#232129]', 'bg-[#9E9EFF]/25', 'bg-[#9E9EFF]/55', 'bg-[#9E9EFF]'];
 
 const features = [
   {
-    title: "Files stay where you put them",
-    desc: "Notes, slides and past papers sit in one structured space, grouped by subject, instead of being scattered across five apps and three chat groups.",
+    title: 'Files stay where you put them',
+    desc: 'Notes, slides and past papers sit in one structured space, grouped by subject, instead of being scattered across five apps and three chat groups.',
   },
   {
-    title: "Questions keep growing",
-    desc: "A question isn’t closed when it’s answered. People reply, refine and add examples, and the thread gets better over time.",
+    title: 'Questions keep growing',
+    desc: 'A question isn’t closed when it’s answered. People reply, refine and add examples, and the thread gets better over time.',
   },
   {
-    title: "The best answer rises",
-    desc: "Votes push the most useful explanations to the top, so you read less and understand more.",
+    title: 'The best answer rises',
+    desc: 'Votes push the most useful explanations to the top, so you read less and understand more.',
   },
 ];
 
@@ -50,25 +37,25 @@ const features = [
 const testimonials = [
   {
     quote:
-      "I used to dig through chat groups for last year’s notes. Now I open one folder and everything is there.",
-    name: "Aarati S.",
-    role: "Computer Science, 3rd year",
+      'I used to dig through chat groups for last year’s notes. Now I open one folder and everything is there.',
+    name: 'Aarati S.',
+    role: 'Computer Science, 3rd year',
   },
   {
     quote:
-      "Someone explained recursion better than my lecturer, and the votes told me I could trust it.",
-    name: "Bikash T.",
-    role: "Engineering student",
+      'Someone explained recursion better than my lecturer, and the votes told me I could trust it.',
+    name: 'Bikash T.',
+    role: 'Engineering student',
   },
   {
-    quote: "The streak keeps me honest. Ten minutes a day adds up fast.",
-    name: "Nisha R.",
-    role: "BBA student",
+    quote: 'The streak keeps me honest. Ten minutes a day adds up fast.',
+    name: 'Nisha R.',
+    role: 'BBA student',
   },
 ];
 
 const focusRing =
-  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B6BCB]";
+  'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B6BCB]';
 
 const btnPrimary = `group inline-flex items-center justify-center gap-2 rounded-[20px] bg-white px-[18px] py-2 text-sm font-bold text-[#030405] transition-opacity duration-200 hover:opacity-70 active:opacity-100 ${focusRing}`;
 const btnGhost = `inline-flex items-center justify-center gap-2 rounded-[20px] border border-[#2c2a33] px-[18px] py-2 text-sm font-bold text-white transition-colors duration-200 hover:bg-[#151617] ${focusRing}`;
@@ -97,9 +84,7 @@ const StudyDesk = () => {
                   updated today
                 </span>
               )}
-              <span className="w-14 text-right text-sm text-[#827C8C]">
-                {s.files} files
-              </span>
+              <span className="w-14 text-right text-sm text-[#827C8C]">{s.files} files</span>
             </li>
           ))}
         </ul>
@@ -114,8 +99,8 @@ const StudyDesk = () => {
           aria-label="Upvote this question"
           className={`flex h-14 w-11 shrink-0 flex-col items-center justify-center gap-1 rounded-lg border text-xs font-bold transition-colors duration-100 ${focusRing} ${
             voted
-              ? "border-[#9E9EFF] bg-[#9E9EFF] text-[#010203]"
-              : "border-[#2c2a33] text-white hover:bg-[#232129]"
+              ? 'border-[#9E9EFF] bg-[#9E9EFF] text-[#010203]'
+              : 'border-[#2c2a33] text-white hover:bg-[#232129]'
           }`}
         >
           <ThumbsUp size={14} />
@@ -126,8 +111,8 @@ const StudyDesk = () => {
             How does recursion work?
           </p>
           <p className="text-sm leading-[1.5] text-[#827C8C]">
-            Every call waits for a smaller version of the same problem to
-            finish, then builds its answer from the result.
+            Every call waits for a smaller version of the same problem to finish, then builds its
+            answer from the result.
           </p>
           <p className="flex items-center gap-1 text-xs text-[#9E9EFF]">
             <Check size={14} /> Accepted answer · 18 replies
@@ -148,7 +133,7 @@ const StudyDesk = () => {
             <span
               key={i}
               className={`aspect-square rounded-sm ${
-                i === activity.length - 1 ? "bg-[#FFD561]" : heat[level]
+                i === activity.length - 1 ? 'bg-[#FFD561]' : heat[level]
               }`}
             />
           ))}
@@ -218,8 +203,8 @@ const LandingPage = () => {
             </h1>
 
             <p className="max-w-xl text-base leading-[1.5] text-[#827C8C] sm:text-lg">
-              One place for your files, your questions and the best answers
-              from classmates, on the web and on your phone.
+              One place for your files, your questions and the best answers from classmates, on the
+              web and on your phone.
             </p>
 
             <div className="flex flex-wrap gap-3 pt-2">
@@ -267,9 +252,7 @@ const LandingPage = () => {
                 <h3 className="font-display text-2xl font-medium leading-[1.5] tracking-[-0.6px] md:col-span-5">
                   {f.title}
                 </h3>
-                <p className="text-base leading-[1.5] text-[#827C8C] md:col-span-7">
-                  {f.desc}
-                </p>
+                <p className="text-base leading-[1.5] text-[#827C8C] md:col-span-7">{f.desc}</p>
               </div>
             ))}
           </div>
@@ -295,9 +278,7 @@ const LandingPage = () => {
                 key={t.name}
                 className="flex flex-col justify-between gap-6 rounded-lg bg-[#151617] px-6 py-6"
               >
-                <blockquote className="text-base leading-[1.5]">
-                  “{t.quote}”
-                </blockquote>
+                <blockquote className="text-base leading-[1.5]">“{t.quote}”</blockquote>
                 <figcaption>
                   <p className="text-sm font-bold">{t.name}</p>
                   <p className="text-sm text-[#827C8C]">{t.role}</p>
@@ -316,8 +297,7 @@ const LandingPage = () => {
               Take your study space with you.
             </h2>
             <p className="text-base leading-[1.5] text-[#827C8C]">
-              Open files, answer questions and keep your streak going from your
-              phone.
+              Open files, answer questions and keep your streak going from your phone.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
