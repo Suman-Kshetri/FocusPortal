@@ -85,7 +85,7 @@ Built with modern web technologies to ensure a smooth, responsive user experienc
 
 ## 🌐 Live Application
 
-Experience Focus Portal live at: [https://focus-portal-kappa.vercel.app](https://focus-portal-kappa.vercel.app)
+Experience Focus Portal live at: [https://focus-portal.sumankshetri.com.np](https://focus-portal.sumankshetri.com.np)
 
 ---
 

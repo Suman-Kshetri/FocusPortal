@@ -1,5 +1,5 @@
-import { Link } from "@tanstack/react-router";
-import { useGetFiles } from "@/server/api/files/useGetFolderFiles";
+import { Link } from '@tanstack/react-router';
+import { useGetFiles } from '@/server/api/files/useGetFolderFiles';
 import {
   FileText,
   Upload,
@@ -14,9 +14,9 @@ import {
   Settings,
   FileEdit,
   Cloud,
-} from "lucide-react";
-import { getTimeAgo } from "@/utils/timeUtils";
-import type { FileItem } from "@/types/fileType";
+} from 'lucide-react';
+import { getTimeAgo } from '@/utils/timeUtils';
+import type { FileItem } from '@/types/fileType';
 
 export const Dashboard = () => {
   // Get recent files
@@ -26,90 +26,84 @@ export const Dashboard = () => {
 
   // Calculate stats
   const totalFiles = files.length;
-  const markdownFiles = files.filter(
-    (f: { type: string }) => f.type === "md",
-  ).length;
-  const docxFiles = files.filter(
-    (f: { type: string }) => f.type === "docx",
-  ).length;
-  const pdfFiles = files.filter(
-    (f: { type: string }) => f.type === "pdf",
-  ).length;
+  const markdownFiles = files.filter((f: { type: string }) => f.type === 'md').length;
+  const docxFiles = files.filter((f: { type: string }) => f.type === 'docx').length;
+  const pdfFiles = files.filter((f: { type: string }) => f.type === 'pdf').length;
 
   // Quick action cards
   const quickActions = [
     {
-      title: "Create Note",
-      description: "Start writing a new markdown note",
+      title: 'Create Note',
+      description: 'Start writing a new markdown note',
       icon: FileText,
-      link: "/dashboard/notes",
-      color: "bg-primary",
-      hoverColor: "hover:bg-primary/90",
+      link: '/dashboard/notes',
+      color: 'bg-primary',
+      hoverColor: 'hover:bg-primary/90',
     },
     {
-      title: "Upload Files",
-      description: "Upload documents and resources",
+      title: 'Upload Files',
+      description: 'Upload documents and resources',
       icon: Upload,
-      link: "/dashboard/resources",
-      color: "bg-chart-3",
-      hoverColor: "hover:bg-chart-3/90",
+      link: '/dashboard/resources',
+      color: 'bg-chart-3',
+      hoverColor: 'hover:bg-chart-3/90',
     },
     {
-      title: "Ask Question",
-      description: "Get help from the community",
+      title: 'Ask Question',
+      description: 'Get help from the community',
       icon: MessageSquare,
-      link: "/dashboard/questions",
-      color: "bg-chart-2",
-      hoverColor: "hover:bg-chart-2/90",
+      link: '/dashboard/questions',
+      color: 'bg-chart-2',
+      hoverColor: 'hover:bg-chart-2/90',
     },
     {
-      title: "Browse Folders",
-      description: "Organize your resources",
+      title: 'Browse Folders',
+      description: 'Organize your resources',
       icon: FolderOpen,
-      link: "/dashboard/resources",
-      color: "bg-chart-5",
-      hoverColor: "hover:bg-chart-5/90",
+      link: '/dashboard/resources',
+      color: 'bg-chart-5',
+      hoverColor: 'hover:bg-chart-5/90',
     },
   ];
 
   const stats = [
     {
-      label: "Total Files",
+      label: 'Total Files',
       value: totalFiles,
       icon: FileEdit,
-      color: "text-primary",
-      bgColor: "bg-primary/10",
+      color: 'text-primary',
+      bgColor: 'bg-primary/10',
     },
     {
-      label: "Markdown Notes",
+      label: 'Markdown Notes',
       value: markdownFiles,
       icon: FileText,
-      color: "text-chart-3",
-      bgColor: "bg-chart-3/10",
+      color: 'text-chart-3',
+      bgColor: 'bg-chart-3/10',
     },
     {
-      label: "Documents",
+      label: 'Documents',
       value: docxFiles,
       icon: FileEdit,
-      color: "text-chart-2",
-      bgColor: "bg-chart-2/10",
+      color: 'text-chart-2',
+      bgColor: 'bg-chart-2/10',
     },
     {
-      label: "PDFs",
+      label: 'PDFs',
       value: pdfFiles,
       icon: Cloud,
-      color: "text-chart-5",
-      bgColor: "bg-chart-5/10",
+      color: 'text-chart-5',
+      bgColor: 'bg-chart-5/10',
     },
   ];
 
   const getFileIcon = (type: string) => {
     switch (type) {
-      case "md":
+      case 'md':
         return FileText;
-      case "docx":
+      case 'docx':
         return FileEdit;
-      case "pdf":
+      case 'pdf':
         return Cloud;
       default:
         return FileText;
@@ -159,9 +153,7 @@ export const Dashboard = () => {
                   <stat.icon className={`w-4 h-4 ${stat.color}`} />
                 </div>
 
-                <h2 className="text-sm font-medium text-muted-foreground flex-1">
-                  {stat.label}
-                </h2>
+                <h2 className="text-sm font-medium text-muted-foreground flex-1">{stat.label}</h2>
 
                 <div className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-chart-3/10 border border-chart-3/20">
                   <TrendingUp className="w-3 h-3 text-chart-3" />
@@ -183,9 +175,7 @@ export const Dashboard = () => {
 
         {/* Quick Actions */}
         <div className="animate-fade-in">
-          <h2 className="text-2xl font-semibold text-foreground mb-4">
-            Quick Actions
-          </h2>
+          <h2 className="text-2xl font-semibold text-foreground mb-4">Quick Actions</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             {quickActions.map((action, index) => (
               <Link
@@ -213,9 +203,7 @@ export const Dashboard = () => {
                 <h3 className="text-lg font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">
                   {action.title}
                 </h3>
-                <p className="text-sm text-muted-foreground mb-4">
-                  {action.description}
-                </p>
+                <p className="text-sm text-muted-foreground mb-4">{action.description}</p>
                 <div className="flex items-center text-sm text-primary font-medium">
                   <span>Get started</span>
                   <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
@@ -230,9 +218,7 @@ export const Dashboard = () => {
           {/* Recent Files */}
           <div className="lg:col-span-2 bg-card border border-border rounded-xl p-6">
             <div className="flex items-center justify-between mb-6">
-              <h2 className="text-xl font-semibold text-foreground">
-                Recent Files
-              </h2>
+              <h2 className="text-xl font-semibold text-foreground">Recent Files</h2>
               <Link
                 to="/dashboard/resources"
                 className="text-sm text-primary hover:text-primary/80 font-medium flex items-center gap-1"
@@ -245,9 +231,7 @@ export const Dashboard = () => {
             {recentFiles.length === 0 ? (
               <div className="text-center py-12">
                 <FileText className="w-16 h-16 text-muted-foreground mx-auto mb-4 opacity-50" />
-                <h3 className="text-lg font-semibold text-foreground mb-2">
-                  No files yet
-                </h3>
+                <h3 className="text-lg font-semibold text-foreground mb-2">No files yet</h3>
                 <p className="text-muted-foreground mb-6">
                   Start by creating a note or uploading a file
                 </p>
@@ -307,9 +291,7 @@ export const Dashboard = () => {
 
           {/* Quick Links */}
           <div className="bg-card border border-border rounded-xl p-6">
-            <h2 className="text-xl font-semibold text-foreground mb-6">
-              Quick Links
-            </h2>
+            <h2 className="text-xl font-semibold text-foreground mb-6">Quick Links</h2>
             <div className="space-y-3">
               <Link
                 to="/dashboard/notes"
@@ -410,10 +392,9 @@ export const Dashboard = () => {
                 Pro Tip: Organize Your Workflow
               </h3>
               <p className="text-muted-foreground mb-4">
-                Use folders to organize your files, create markdown notes for
-                quick thoughts, and upload documents for long-term storage. You
-                can edit both markdown and Word documents directly in your
-                browser!
+                Use folders to organize your files, create markdown notes for quick thoughts, and
+                upload documents for long-term storage. You can edit both markdown and Word
+                documents directly in your browser!
               </p>
               <Link
                 to="/dashboard/resources"
